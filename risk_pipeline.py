@@ -2,31 +2,30 @@ import json
 from pathlib import Path
 import sys
 
-SRC_DIR = str(Path(__file__).resolve().parent / "src")
-if SRC_DIR not in sys.path:
-    sys.path.insert(0, SRC_DIR)
-
-from risk_pipeline.data import (
-    load_raw_data,
-    query_risk_summary,
-    save_to_sqlite,
-    validate_data,
-)
-
-try:
-    from risk_pipeline.model import train_and_evaluate
-except ModuleNotFoundError as exc:
-    if exc.name == "sklearn" or (exc.name or "").startswith("sklearn."):
-        print(
-            "Missing scikit-learn. Install it with: python -m pip install scikit-learn",
-            file=sys.stderr,
-        )
-        sys.exit(1)
-    raise
-
-
 def main() -> None:
     base_dir = Path(__file__).resolve().parent
+    src_dir = str(base_dir / "src")
+    if src_dir not in sys.path:
+        sys.path.insert(0, src_dir)
+
+    from risk_pipeline.data import (
+        load_raw_data,
+        query_risk_summary,
+        save_to_sqlite,
+        validate_data,
+    )
+
+    try:
+        from risk_pipeline.model import train_and_evaluate
+    except ModuleNotFoundError as exc:
+        if exc.name == "sklearn" or (exc.name or "").startswith("sklearn."):
+            print(
+                "Missing scikit-learn. Install it with: python -m pip install scikit-learn",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+        raise
+
     data_path = base_dir / "german.data"
     csv_path = base_dir / "german_credit.csv"
     db_path = base_dir / "data" / "risk.db"
