@@ -1,6 +1,7 @@
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
+
 
 def main() -> None:
     base_dir = Path(__file__).resolve().parent
